@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ahorro.Views.AhorrosPage"
+             Title="AhorrosPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14" MaximumWidthRequest="500">
+            <Label 
+                Text="Ahorros Page"
+                FontSize="26"
+                FontAttributes="Bold"/>
+            <Label Text="Ingresa tu meta de ahorro:" 
+                   FontSize="26"/>
+            <Entry Placeholder="Meta de Ahorro"
+                   Keyboard="Numeric"
+                   Text="{Binding MetaAhorro}"/>
+            <Entry Placeholder="Monto Actual"
+                   Keyboard="Numeric"
+                   Text="{Binding MontoActual}"/>
+            <Entry Placeholder="Nuevo Aporte"
+                   Keyboard="Numeric"
+                   Text="{Binding NuevoAporte}"/>
+            <Button Text="Calcular"
+                    Command="{Binding CalcularCommand}"/>
+            <Label Text="{Binding MensajeError}"
+                   IsVisible="{Binding TieneError}"
+                   TextColor="Red"
+                   FontAttributes="Bold" />
+            <VerticalStackLayout IsVisible="{Binding TieneResultado}" Spacing="6">
+                <Label Text="Resultado:"
+                       FontSize="22"
+                       FontAttributes="Bold" />
+                <Label Text="{Binding Resultado}"
+                       FontSize="22"
+                       FontAttributes="Bold" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+</ContentPage>
